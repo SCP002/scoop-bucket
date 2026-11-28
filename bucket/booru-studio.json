@@ -15,7 +15,10 @@
     },
     "installer": {
         "script": [
-            "$installDir = if ($env:BOORU_STUDIO_DIR) { $env:BOORU_STUDIO_DIR } else { \"$env:LOCALAPPDATA\\Programs\\Booru-Studio\" }",
+            "# The user variable is read from the registry too, since running sessions like UniGetUI miss a new one",
+            "$installDir = $env:BOORU_STUDIO_DIR",
+            "if (-not $installDir) { $installDir = [Environment]::GetEnvironmentVariable('BOORU_STUDIO_DIR', 'User') }",
+            "if (-not $installDir) { $installDir = \"$env:LOCALAPPDATA\\Programs\\Booru-Studio\" }",
             "# NSIS takes /D= last and unquoted",
             "$process = Start-Process \"$dir\\setup.exe\" -ArgumentList '/currentuser', '/S', \"/D=$installDir\" -Wait -PassThru",
             "if ($process.ExitCode -ne 0) { throw \"Setup failed with exit code $($process.ExitCode)\" }"

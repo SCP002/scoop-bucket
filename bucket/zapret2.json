@@ -11,7 +11,10 @@
     "hash": "723b8b83a19fcaecaedc62def074bf5f5560fb2bc6ee3cd3d886e36cb9aa4d26",
     "installer": {
         "script": [
-            "$installDir = if ($env:ZAPRET2_DIR) { $env:ZAPRET2_DIR } else { \"$env:LOCALAPPDATA\\Programs\\Zapret 2\" }",
+            "# The user variable is read from the registry too, since running sessions like UniGetUI miss a new one",
+            "$installDir = $env:ZAPRET2_DIR",
+            "if (-not $installDir) { $installDir = [Environment]::GetEnvironmentVariable('ZAPRET2_DIR', 'User') }",
+            "if (-not $installDir) { $installDir = \"$env:LOCALAPPDATA\\Programs\\Zapret 2\" }",
             "$setupArgs = '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/SP-', \"/DIR=`\"$installDir`\"\"",
             "$process = Start-Process \"$dir\\setup.exe\" -ArgumentList $setupArgs -Wait -PassThru",
             "if ($process.ExitCode -ne 0) { throw \"Setup failed with exit code $($process.ExitCode)\" }"

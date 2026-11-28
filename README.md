@@ -18,7 +18,9 @@ administrator rights.
 ## Install location
 
 Apps with installers go to `%LOCALAPPDATA%\Programs` by default. Set an environment variable before
-installing to put one elsewhere:
+installing to put one elsewhere. A user variable is also read from the registry, so it works in sessions
+started before it was set (UniGetUI, an open terminal). The folder must not be a junction or a symlink:
+Zapret 2 refuses to install there.
 
 | Manifest | Default folder | Variable |
 | --- | --- | --- |
