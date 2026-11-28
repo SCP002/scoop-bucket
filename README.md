@@ -22,10 +22,13 @@ installing to put one elsewhere. A user variable is also read from the registry,
 started before it was set (UniGetUI, an open terminal). The folder must not be a junction or a symlink:
 Zapret 2 refuses to install there.
 
+Zapret 2 setup puts the app into a channel folder: `Dev` inside a folder named `Zapret`, or `Zapret\Dev`
+inside any other. So `ZAPRET2_DIR=D:\Programs\Zapret` installs to `D:\Programs\Zapret\Dev`.
+
 | Manifest | Default folder | Variable |
 | --- | --- | --- |
 | `booru-studio` | `%LOCALAPPDATA%\Programs\Booru-Studio` | `BOORU_STUDIO_DIR` |
-| `zapret2` | `%LOCALAPPDATA%\Programs\Zapret 2` | `ZAPRET2_DIR` |
+| `zapret2` | `%LOCALAPPDATA%\Programs\Zapret\Dev` | `ZAPRET2_DIR` |
 
 Portable apps (TagGUI) stay in the Scoop apps folder.
 

@@ -5,7 +5,7 @@
     "license": "Unknown",
     "notes": [
         "Installs the WinDivert driver and needs administrator rights.",
-        "Installs to %LOCALAPPDATA%\\Programs\\Zapret 2, or to the folder in the ZAPRET2_DIR environment variable."
+        "Installs to %LOCALAPPDATA%\\Programs\\Zapret\\Dev, or to Dev in the folder from the ZAPRET2_DIR environment variable."
     ],
     "url": "https://git.zapret.moe/zapretdiscordyoutube/zapretgui/releases/download/21.1.7.314/Zapret2Setup_DEV_21_1_7_314.exe#/setup.exe",
     "hash": "723b8b83a19fcaecaedc62def074bf5f5560fb2bc6ee3cd3d886e36cb9aa4d26",
@@ -14,7 +14,8 @@
             "# The user variable is read from the registry too, since running sessions like UniGetUI miss a new one",
             "$installDir = $env:ZAPRET2_DIR",
             "if (-not $installDir) { $installDir = [Environment]::GetEnvironmentVariable('ZAPRET2_DIR', 'User') }",
-            "if (-not $installDir) { $installDir = \"$env:LOCALAPPDATA\\Programs\\Zapret 2\" }",
+            "# Setup appends the channel folder (Dev) to a folder named Zapret, and Zapret\\Dev to any other",
+            "if (-not $installDir) { $installDir = \"$env:LOCALAPPDATA\\Programs\\Zapret\" }",
             "$setupArgs = '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/SP-', \"/DIR=`\"$installDir`\"\"",
             "$process = Start-Process \"$dir\\setup.exe\" -ArgumentList $setupArgs -Wait -PassThru",
             "if ($process.ExitCode -ne 0) { throw \"Setup failed with exit code $($process.ExitCode)\" }"
