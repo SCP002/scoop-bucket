@@ -1,0 +1,38 @@
+{
+    "version": "1.4.1",
+    "description": "Booru Studio desktop app",
+    "homepage": "https://github.com/SaltedShroom/Booru-Studio",
+    "license": "Apache-2.0",
+    "notes": "The app updates itself. Its data is kept in %APPDATA%\\Booru Studio.",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/SaltedShroom/Booru-Studio/releases/download/v1.4.1/Booru-Studio-Setup-1.4.1.exe#/setup.exe",
+            "hash": "246ad0f48b1424355f9af290bf59bccdbe266303fcecc44b7b2aa6981c3ac769"
+        }
+    },
+    "installer": {
+        "file": "setup.exe",
+        "args": [
+            "/currentuser",
+            "/S"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "# Updates install over the previous version, so uninstall only on removal",
+            "if ($cmd -ne 'uninstall') { return }",
+            "$uninstaller = \"$env:LOCALAPPDATA\\Programs\\Booru-Studio\\Uninstall Booru Studio.exe\"",
+            "if (Test-Path $uninstaller) { Start-Process $uninstaller -ArgumentList '/currentuser', '/S' -Wait }"
+        ]
+    },
+    "checkver": {
+        "github": "https://github.com/SaltedShroom/Booru-Studio"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/SaltedShroom/Booru-Studio/releases/download/v$version/Booru-Studio-Setup-$version.exe#/setup.exe"
+            }
+        }
+    }
+}

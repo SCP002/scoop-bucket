@@ -1,0 +1,37 @@
+{
+    "version": "21.1.7.314",
+    "description": "Zapret 2 GUI: DPI bypass for YouTube, Discord and blocked sites (development builds)",
+    "homepage": "https://git.zapret.moe/zapretdiscordyoutube/zapretgui",
+    "license": "Unknown",
+    "notes": "Installs the WinDivert driver and needs administrator rights.",
+    "url": "https://git.zapret.moe/zapretdiscordyoutube/zapretgui/releases/download/21.1.7.314/Zapret2Setup_DEV_21_1_7_314.exe#/setup.exe",
+    "hash": "723b8b83a19fcaecaedc62def074bf5f5560fb2bc6ee3cd3d886e36cb9aa4d26",
+    "installer": {
+        "file": "setup.exe",
+        "args": [
+            "/VERYSILENT",
+            "/SUPPRESSMSGBOXES",
+            "/NORESTART",
+            "/SP-"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "# Updates install over the previous version, so uninstall only on removal",
+            "if ($cmd -ne 'uninstall') { return }",
+            "$entry = Get-ItemProperty 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*', 'HKLM:\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*' -ErrorAction SilentlyContinue |",
+            "    Where-Object { $_.DisplayName -like 'Zapret*' -and $_.PSChildName -like '*_is1' } | Select-Object -First 1",
+            "if ($entry) { Start-Process ($entry.UninstallString -replace '\"') -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait }"
+        ]
+    },
+    "checkver": {
+        "url": "https://git.zapret.moe/api/v1/repos/zapretdiscordyoutube/zapretgui/releases?limit=1",
+        "jsonpath": "$[0].tag_name"
+    },
+    "autoupdate": {
+        "url": "https://git.zapret.moe/zapretdiscordyoutube/zapretgui/releases/download/$version/Zapret2Setup_DEV_$underscoreVersion.exe#/setup.exe",
+        "hash": {
+            "url": "$url.sha256"
+        }
+    }
+}
