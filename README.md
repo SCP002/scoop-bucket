@@ -15,6 +15,18 @@ Booru Studio and Zapret 2 come with installers: Scoop runs them silently, and un
 `scoop uninstall`, since updates install over the previous version. Zapret 2 installs a driver and needs
 administrator rights.
 
+## Install location
+
+Apps with installers go to `%LOCALAPPDATA%\Programs` by default. Set an environment variable before
+installing to put one elsewhere:
+
+| Manifest | Default folder | Variable |
+| --- | --- | --- |
+| `booru-studio` | `%LOCALAPPDATA%\Programs\Booru-Studio` | `BOORU_STUDIO_DIR` |
+| `zapret2` | `%LOCALAPPDATA%\Programs\Zapret 2` | `ZAPRET2_DIR` |
+
+Portable apps (TagGUI) stay in the Scoop apps folder.
+
 ## Usage
 
 ```pwsh

@@ -3,7 +3,10 @@
     "description": "Booru Studio desktop app",
     "homepage": "https://github.com/SaltedShroom/Booru-Studio",
     "license": "Apache-2.0",
-    "notes": "The app updates itself. Its data is kept in %APPDATA%\\Booru Studio.",
+    "notes": [
+        "The app updates itself. Its data is kept in %APPDATA%\\Booru Studio.",
+        "Installs to %LOCALAPPDATA%\\Programs\\Booru-Studio, or to the folder in the BOORU_STUDIO_DIR environment variable."
+    ],
     "architecture": {
         "64bit": {
             "url": "https://github.com/SaltedShroom/Booru-Studio/releases/download/v1.4.1/Booru-Studio-Setup-1.4.1.exe#/setup.exe",
@@ -11,18 +14,23 @@
         }
     },
     "installer": {
-        "file": "setup.exe",
-        "args": [
-            "/currentuser",
-            "/S"
+        "script": [
+            "$installDir = if ($env:BOORU_STUDIO_DIR) { $env:BOORU_STUDIO_DIR } else { \"$env:LOCALAPPDATA\\Programs\\Booru-Studio\" }",
+            "# NSIS takes /D= last and unquoted",
+            "$process = Start-Process \"$dir\\setup.exe\" -ArgumentList '/currentuser', '/S', \"/D=$installDir\" -Wait -PassThru",
+            "if ($process.ExitCode -ne 0) { throw \"Setup failed with exit code $($process.ExitCode)\" }"
         ]
     },
     "uninstaller": {
         "script": [
             "# Updates install over the previous version, so uninstall only on removal",
             "if ($cmd -ne 'uninstall') { return }",
-            "$uninstaller = \"$env:LOCALAPPDATA\\Programs\\Booru-Studio\\Uninstall Booru Studio.exe\"",
-            "if (Test-Path $uninstaller) { Start-Process $uninstaller -ArgumentList '/currentuser', '/S' -Wait }"
+            "$entry = Get-ItemProperty 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*' -ErrorAction SilentlyContinue |",
+            "    Where-Object { $_.DisplayName -eq 'Booru Studio' } | Select-Object -First 1",
+            "if ($entry) {",
+            "    $uninstaller = [regex]::Match($entry.UninstallString, '^\"?([^\"]+\\.exe)').Groups[1].Value",
+            "    Start-Process $uninstaller -ArgumentList '/currentuser', '/S' -Wait",
+            "}"
         ]
     },
     "checkver": {
