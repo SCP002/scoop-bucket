@@ -8,6 +8,7 @@ Manifests are kept up to date by the Excavator workflow.
 | App | Manifest | Source |
 | --- | --- | --- |
 | Booru Studio | `booru-studio` | [SaltedShroom/Booru-Studio](https://github.com/SaltedShroom/Booru-Studio) |
+| Spytify | `spytify` | [spytify/spytify](https://github.com/spytify/spytify) |
 | TagGUI | `taggui` | [jhc13/taggui](https://github.com/jhc13/taggui) |
 | Zapret 2 GUI (development builds) | `zapret2` | [zapretdiscordyoutube/zapretgui](https://git.zapret.moe/zapretdiscordyoutube/zapretgui) |
 
@@ -30,7 +31,7 @@ inside any other. So `ZAPRET2_DIR=D:\Programs\Zapret` installs to `D:\Programs\Z
 | `booru-studio` | `%LOCALAPPDATA%\Programs\Booru-Studio` | `BOORU_STUDIO_DIR` |
 | `zapret2` | `%LOCALAPPDATA%\Programs\Zapret\Dev` | `ZAPRET2_DIR` |
 
-Portable apps (TagGUI) stay in the Scoop apps folder.
+Portable apps (Spytify, TagGUI) stay in the Scoop apps folder.
 
 ## Usage
 
