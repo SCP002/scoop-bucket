@@ -1,0 +1,32 @@
+{
+    "version": "0.4.1",
+    "description": "Tests USB sticks, SD cards and disks for fake capacity, data loss and speed",
+    "homepage": "https://github.com/Dissimilis/FlashTester",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Dissimilis/FlashTester/releases/download/v0.4.1/flashtester.exe",
+            "hash": "32426283c61ff9dd35dac80f69d8d721957f8b474e11fb43a94ce9b4c6adb835"
+        }
+    },
+    "bin": "flashtester.exe",
+    "shortcuts": [
+        [
+            "flashtester.exe",
+            "FlashTester"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/Dissimilis/FlashTester"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Dissimilis/FlashTester/releases/download/v$version/flashtester.exe",
+                "hash": {
+                    "url": "$baseurl/SHA256SUMS"
+                }
+            }
+        }
+    }
+}
