@@ -1,0 +1,45 @@
+{
+    "version": "2.6.11",
+    "description": "Local AI chat application and inference engine",
+    "homepage": "https://atomic.chat/",
+    "license": "Apache-2.0",
+    "notes": "Installs to %LOCALAPPDATA%\\Programs\\Atomic Chat, or to the folder in ATOMIC_CHAT_DIR.",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.6.11/Atomic.Chat_2.6.11_x64-setup.exe#/setup.exe",
+            "hash": "123ae57dbebcc62d761b8bb372d8006625c54c83e60140721a4f6a60359a0280"
+        }
+    },
+    "installer": {
+        "script": [
+            "$installDir = $env:ATOMIC_CHAT_DIR",
+            "if (-not $installDir) { $installDir = [Environment]::GetEnvironmentVariable('ATOMIC_CHAT_DIR', 'User') }",
+            "if (-not $installDir) { $installDir = \"$env:LOCALAPPDATA\\Programs\\Atomic Chat\" }",
+            "# NSIS requires /D to be the last argument and unquoted.",
+            "$process = Start-Process \"$dir\\setup.exe\" -ArgumentList \"/S /D=$installDir\" -Wait -PassThru",
+            "if ($process.ExitCode -ne 0) { throw \"Setup failed with exit code $($process.ExitCode)\" }",
+            "Set-Content -LiteralPath \"$dir\\install-dir.txt\" -Value $installDir -Encoding UTF8"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "if ($cmd -ne 'uninstall') { return }",
+            "$installDir = Get-Content -LiteralPath \"$dir\\install-dir.txt\" -Raw",
+            "$uninstaller = Join-Path $installDir.Trim() 'uninstall.exe'",
+            "if (Test-Path -LiteralPath $uninstaller) {",
+            "    $process = Start-Process $uninstaller -ArgumentList '/S' -Wait -PassThru",
+            "    if ($process.ExitCode -ne 0) { throw \"Uninstall failed with exit code $($process.ExitCode)\" }",
+            "}"
+        ]
+    },
+    "checkver": {
+        "github": "https://github.com/AtomicBot-ai/Atomic-Chat"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v$version/Atomic.Chat_$version_x64-setup.exe#/setup.exe"
+            }
+        }
+    }
+}
