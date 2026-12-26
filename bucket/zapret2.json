@@ -1,5 +1,5 @@
 {
-    "version": "22.0.1.122",
+    "version": "22.0.1.125",
     "description": "Zapret 2 GUI: DPI bypass for YouTube, Discord and blocked sites (development builds)",
     "homepage": "https://git.zapret.moe/zapretdiscordyoutube/zapretgui",
     "license": "Unknown",
@@ -7,8 +7,8 @@
         "Installs the WinDivert driver and needs administrator rights.",
         "Installs to %LOCALAPPDATA%\\Programs\\Zapret\\Dev, or to Dev in the folder from the ZAPRET2_DIR environment variable."
     ],
-    "url": "https://git.zapret.moe/zapretdiscordyoutube/zapretgui/releases/download/22.0.1.122/Zapret2Setup_DEV_22_0_1_122.exe#/setup.exe",
-    "hash": "c2e5cce38783f9479f1e7454d21a6c75eb07409f0b4d731eb03f604c9e28c20d",
+    "url": "https://git.zapret.moe/zapretdiscordyoutube/zapretgui/releases/download/22.0.1.125/Zapret2Setup_DEV_22_0_1_125.exe#/setup.exe",
+    "hash": "3a23f94f0e416b0b314e132a9e95235ce19bd35619c3c794a4980064f6cbe839",
     "installer": {
         "script": [
             "# The user variable is read from the registry too, since running sessions like UniGetUI miss a new one",
