@@ -1,13 +1,13 @@
 {
-    "version": "3.0.0",
+    "version": "3.0.1",
     "description": "Local AI chat application and inference engine",
     "homepage": "https://atomic.chat/",
     "license": "Apache-2.0",
     "notes": "Installs to %LOCALAPPDATA%\\Programs\\Atomic Chat, or to the folder in ATOMIC_CHAT_DIR.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v3.0.0/Atomic.Chat_3.0.0_x64-setup.exe#/setup.exe",
-            "hash": "288654edf0966f91c36cdea3b1fbf7b715bbad512c5627f9f45c258cb53cfde0"
+            "url": "https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v3.0.1/Atomic.Chat_3.0.1_x64-setup.exe#/setup.exe",
+            "hash": "4fe266f9362589cbce0452a0f388fcccc463d6dd5f3a681e07be7c1e31e39e61"
         }
     },
     "installer": {
